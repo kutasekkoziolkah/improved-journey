@@ -1,0 +1,328 @@
+name: filesucker2
+
+on:
+  push:
+    paths:
+      - 'links.txt'
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Single URL (leave empty to use the .txt file from the repo)'
+        required: false
+        default: ''
+        type: string
+      links_file:
+        description: 'Path to .txt file with links in the repo (1 link per line, optionally URL|filename.zip)'
+        required: false
+        default: 'links.txt'
+        type: string
+      filename:
+        description: 'Custom filename (only for a single URL)'
+        required: false
+        default: ''
+        type: string
+      gofile_region:
+        description: 'Gofile server (auto / na-nyc are usually fastest on GitHub US runners)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - na-nyc
+          - eu-par
+      same_folder:
+        description: 'Upload all files to a single Gofile folder'
+        required: false
+        default: true
+        type: boolean
+      concurrency:
+        description: 'Max parallel download/upload workers (1-8)'
+        required: false
+        default: '4'
+        type: string
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo (for .txt file)
+        if: ${{ inputs.url == '' }}
+        uses: actions/checkout@v4
+
+      - name: Cache aria2 packages
+        id: aria2-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/aria2-debs
+          key: aria2-debs-${{ runner.os }}
+
+      - name: Install aria2
+        run: |
+          if [ "${{ steps.aria2-cache.outputs.cache-hit }}" = "true" ] && ls ~/.cache/aria2-debs/*.deb >/dev/null 2>&1; then
+            if sudo dpkg -i ~/.cache/aria2-debs/*.deb; then
+              exit 0
+            fi
+          fi
+          sudo apt-get update -qq
+          sudo apt-get -o APT::Keep-Downloaded-Packages="true" install -y -qq --no-install-recommends aria2
+          mkdir -p ~/.cache/aria2-debs
+          cp /var/cache/apt/archives/*.deb ~/.cache/aria2-debs/ 2>/dev/null || true
+
+      - name: Download and upload to Gofile
+        env:
+          INPUT_URL: ${{ inputs.url }}
+          LINKS_FILE: ${{ inputs.links_file || 'links.txt' }}
+          CUSTOM_NAME: ${{ inputs.filename }}
+          REGION: ${{ inputs.gofile_region || 'auto' }}
+          SAME_FOLDER: ${{ inputs.same_folder != false }}
+          CONCURRENCY: ${{ inputs.concurrency || '4' }}
+        run: |
+          python3 -u - << 'EOF'
+          import concurrent.futures
+          import json
+          import os
+          import subprocess
+          import sys
+          import urllib.parse
+          from pathlib import Path
+
+          input_url = os.environ.get("INPUT_URL", "").strip()
+          links_file = os.environ.get("LINKS_FILE", "links.txt").strip() or "links.txt"
+          custom_name = os.environ.get("CUSTOM_NAME", "").strip()
+          region = os.environ.get("REGION", "auto").strip()
+          same_folder = os.environ.get("SAME_FOLDER", "true").lower() == "true"
+          summary_path = os.environ["GITHUB_STEP_SUMMARY"]
+
+          try:
+              concurrency = max(1, min(8, int(os.environ.get("CONCURRENCY", "4"))))
+          except ValueError:
+              concurrency = 4
+
+          endpoints = {
+              "eu-par": "https://upload-eu-par.gofile.io/uploadfile",
+              "na-nyc": "https://upload-na-nyc.gofile.io/uploadfile",
+              "auto": "https://upload.gofile.io/uploadfile",
+          }
+          endpoint = endpoints.get(region, endpoints["auto"])
+
+          # Build queue
+          raw_lines = []
+          if input_url:
+              raw_lines.append(f"{input_url}|{custom_name}" if custom_name else input_url)
+          else:
+              lf = Path(links_file)
+              if not lf.is_file():
+                  print(f"::error::File '{links_file}' not found in repo and no single URL provided!")
+                  sys.exit(1)
+              for line in lf.read_text(encoding="utf-8", errors="replace").splitlines():
+                  line = line.strip()
+                  if line and not line.startswith("#"):
+                      raw_lines.append(line)
+
+          total = len(raw_lines)
+          if total == 0:
+              print("::error::Link list is empty!")
+              sys.exit(1)
+
+          entries = []
+          for idx, line in enumerate(raw_lines, start=1):
+              if "|" in line:
+                  url, name = line.split("|", 1)
+              else:
+                  url = line
+                  clean = url.split("?", 1)[0].rstrip("/")
+                  if clean.endswith("/download"):
+                      clean = clean[:-len("/download")]
+                  name = urllib.parse.unquote(os.path.basename(clean))
+              name = os.path.basename(name.strip()) or f"file_{idx}.bin"
+              entries.append((idx, url.strip(), name))
+
+          print(f"Links found to process: {total} (concurrency={concurrency}, region={region})")
+          dl_dir = Path("dl")
+          dl_dir.mkdir(exist_ok=True)
+
+          def human_size(num_bytes: int) -> str:
+              size = float(num_bytes)
+              for unit in ("B", "K", "M", "G", "T"):
+                  if size < 1024.0 or unit == "T":
+                      return f"{int(size)}{unit}" if unit == "B" else f"{size:.1f}{unit}"
+                  size /= 1024.0
+              return f"{num_bytes}B"
+
+          def download_file(idx: int, url: str, name: str):
+              out_path = dl_dir / f"{idx}_{name}"
+              out_path.unlink(missing_ok=True)
+              print(f"[{idx}/{total}] Downloading: {name}")
+
+              aria_cmd = [
+                  "aria2c",
+                  "-x", "16", "-s", "16", "-k", "1M",
+                  "--file-allocation=none",
+                  "--console-log-level=warn",
+                  "--summary-interval=0",
+                  "--max-tries=5", "--retry-wait=3",
+                  "--user-agent=Wget/1.21.4",
+                  "-d", str(dl_dir),
+                  "-o", out_path.name,
+                  url,
+              ]
+              res = subprocess.run(aria_cmd)
+              if res.returncode != 0 or not out_path.is_file():
+                  print(f"[{idx}/{total}] aria2c failed, trying curl...")
+                  curl_dl = [
+                      "curl", "-fL", "-sS",
+                      "--connect-timeout", "15",
+                      "--retry", "5", "--retry-delay", "5",
+                      "-A", "Wget/1.21.4",
+                      "-o", str(out_path),
+                      url,
+                  ]
+                  res = subprocess.run(curl_dl)
+                  if res.returncode != 0 or not out_path.is_file():
+                      out_path.unlink(missing_ok=True)
+                      print(f"::warning::Failed to download: {url}")
+                      return None, "-", "Download error"
+
+              size_bytes = out_path.stat().st_size
+              size_str = human_size(size_bytes)
+              ftype = subprocess.check_output(["file", "-b", str(out_path)], text=True).strip()
+              print(f"[{idx}/{total}] Downloaded: {name} ({size_str}, {ftype})")
+
+              if size_bytes < 100_000 and "html" in ftype.lower():
+                  out_path.unlink(missing_ok=True)
+                  print(f"::warning::Downloaded HTML instead of a file for: {url}")
+                  return None, size_str, "HTML instead of file"
+
+              return out_path, size_str, None
+
+          def upload_file(idx: int, name: str, out_path: Path, size_str: str, folder_id: str, guest_token: str):
+              try:
+                  print(f"[{idx}/{total}] Uploading {name} to {endpoint} ...")
+                  cmd = [
+                      "curl", "--fail-with-body", "-sS",
+                      "--connect-timeout", "15",
+                      "--retry", "3", "--retry-delay", "5",
+                      "-X", "POST", endpoint,
+                      "-F", f"file=@{out_path};filename={name}",
+                  ]
+                  if same_folder and folder_id and guest_token:
+                      cmd.extend(["-H", f"Authorization: Bearer {guest_token}", "-F", f"folderId={folder_id}"])
+
+                  proc = subprocess.run(cmd, capture_output=True, text=True)
+                  if proc.returncode != 0:
+                      print(f"::warning::Upload to Gofile failed for: {name}\n{proc.stderr}")
+                      return False, size_str, "Upload error", "-", "", ""
+
+                  try:
+                      data = json.loads(proc.stdout)
+                  except json.JSONDecodeError:
+                      print(f"::warning::Invalid JSON from Gofile for: {name}\n{proc.stdout}")
+                      return False, size_str, "Gofile error", "-", "", ""
+
+                  status = data.get("status", "")
+                  payload = data.get("data") or {}
+                  link = payload.get("downloadPage", "")
+                  if status != "ok" or not link:
+                      print(f"::warning::Gofile returned an error for: {name}\n{proc.stdout}")
+                      return False, size_str, "Gofile error", "-", "", ""
+
+                  print(f"LINK [{idx}/{total}]: {link}")
+                  return (
+                      True,
+                      size_str,
+                      "OK",
+                      link,
+                      payload.get("parentFolder", ""),
+                      payload.get("guestToken", ""),
+                  )
+              finally:
+                  out_path.unlink(missing_ok=True)
+
+          results = {}
+          folder_id = ""
+          guest_token = ""
+          shared_link = ""
+
+          def process_entry(entry, pre_dl_future=None):
+              idx, url, name = entry
+              if pre_dl_future is not None:
+                  out_path, size_str, err = pre_dl_future.result()
+              else:
+                  out_path, size_str, err = download_file(idx, url, name)
+
+              if err is not None:
+                  return idx, name, size_str, err, "-"
+
+              ok, size_str, status_msg, link, _, _ = upload_file(
+                  idx, name, out_path, size_str, folder_id, guest_token
+              )
+              return idx, name, size_str, status_msg, link
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency) as pool:
+              start_idx = 0
+
+              # If same_folder=true and >1 file: pre-download first `concurrency` files in parallel,
+              # upload sequentially only until we obtain folder_id + guest_token, then run the rest concurrently.
+              pre_dl = {}
+              if same_folder and total > 1:
+                  for e in entries[:concurrency]:
+                      pre_dl[e[0]] = pool.submit(download_file, e[0], e[1], e[2])
+
+                  for i, e in enumerate(entries):
+                      idx, url, name = e
+                      fut = pre_dl.pop(idx, None)
+                      out_path, size_str, err = fut.result() if fut else download_file(idx, url, name)
+                      if err is not None:
+                          results[idx] = (name, size_str, err, "-")
+                          start_idx = i + 1
+                          continue
+
+                      ok, size_str, status_msg, link, pf, gt = upload_file(
+                          idx, name, out_path, size_str, "", ""
+                      )
+                      results[idx] = (name, size_str, status_msg, link)
+                      start_idx = i + 1
+                      if ok and pf and gt:
+                          folder_id = pf
+                          guest_token = gt
+                          shared_link = link
+                          break
+
+              remaining_futures = [
+                  pool.submit(process_entry, e, pre_dl.pop(e[0], None))
+                  for e in entries[start_idx:]
+              ]
+              for fut in concurrent.futures.as_completed(remaining_futures):
+                  idx, name, size_str, status_msg, link = fut.result()
+                  results[idx] = (name, size_str, status_msg, link)
+
+          ok_count = 0
+          fail_count = 0
+          summary_lines = [
+              f"## Mirroring Results ({region})",
+              "",
+              "| # | File | Size | Status | Gofile Link |",
+              "|---|---|---|---|---|",
+          ]
+
+          for idx in range(1, total + 1):
+              name, size_str, status_msg, link = results[idx]
+              if status_msg == "OK":
+                  ok_count += 1
+              else:
+                  fail_count += 1
+              summary_lines.append(f"| {idx} | `{name}` | {size_str} | {status_msg} | {link} |")
+
+          summary_lines.extend([
+              "",
+              f"**Summary:** {ok_count} succeeded / {fail_count} failed (total: {total})",
+          ])
+          if shared_link and ok_count > 1:
+              summary_lines.extend(["", f"**Shared Gofile folder:** {shared_link}"])
+
+          with open(summary_path, "a", encoding="utf-8") as f:
+              f.write("\n".join(summary_lines) + "\n")
+
+          if ok_count == 0:
+              sys.exit(1)
+          EOF
