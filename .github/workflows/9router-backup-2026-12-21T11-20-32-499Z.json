@@ -1,0 +1,313 @@
+{
+  "settings": {
+    "cavemanEnabled": true,
+    "enableObservability": false,
+    "providerStrategies": {
+      "freebuff": {
+        "strictModelAssignment": true
+      }
+    },
+    "requireApiKey": true,
+    "comboStrategies": {
+      "deepy": {
+        "fallbackStrategy": "round-robin"
+      }
+    },
+    "cavemanLevel": "ultra",
+    "providerThinking": {
+      "openai-compatible-chat-10388904-5f60-4396-9f8e-bc6f6220fe5a": {
+        "mode": "high"
+      },
+      "kilocode": {
+        "mode": "high"
+      }
+    }
+  },
+  "providerConnections": [
+    {
+      "accessToken": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJXVzhVVkZuS0lNSnl3cFdQWjBEWTZxeE9LQ2dpcVVjNXN3RHBkVjM1UUV3In0.eyJleHAiOjE4MjkzNjA2MTksImlhdCI6MTc5NzgyNDYyNywiYXV0aF90aW1lIjoxNzk3ODI0NjE5LCJqdGkiOiJmNjg3M2U4Zi05ZjgyLTQxMmEtODdhOC0zNGZjOGExOTQ1ZjciLCJpc3MiOiJodHRwczovL3d3dy5jb2RlYnVkZHkuYWkvYXV0aC9yZWFsbXMvY29waWxvdCIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiIzNjBiYTAwYy0xZDkzLTQzZGEtOGUzMS00N2Y5YmNkMzUxYjciLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJjb25zb2xlIiwic2lkIjoiMTY1YmU3NTctNmIxZi00MTZjLTgwMGQtOTc1ZmVkMjE0NzdjIiwiYWNyIjoiMCIsImFsbG93ZWQtb3JpZ2lucyI6WyIqIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgb2ZmbGluZV9hY2Nlc3MgZW1haWwiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwicHJlZmVycmVkX3VzZXJuYW1lIjoia3V0YXNla2tvemlvbGthaCIsImVtYWlsIjoiZGFuLm9uLmVxbUBnbWFpbC5jb20ifQ.NE77gAelZwUeEOlSZRnoNRUI-w2Z3NLcftIpUeZTx8VVkhSlrI-VrHSUVa3YsGR0YTy0ZRNCEso-fVI_QwWC1BpBFefIVwlsO97_8rhIVhExFmBC7rXKC8LO8N1GDQduma_zMh2ZaFZI-6PwSWVpf03UKSbxaqWNznHeg0ZdcKcROFPpXAYr_wz3ArUjNk-SqOoh1FkttgM3aQZZTXdmrgJpZqVpMw0oCFQ2ciFvQjJbM5sNscNLytC27SvrUt6YYb-gdohnlOUIITZrDToOMoAKQIWPKhDxfJgyKpWcICaHrnuohBcuyG7fzzQ3dyaOBZzj-Lidh1ZhFkNW_u5vEg",
+      "refreshToken": "eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJjMWM0OWU5Yi0wYWU2LTQyMWMtOTVmOS05ODdiMDk4NjljNTUifQ.eyJleHAiOjE4MjkzNjA2MTksImlhdCI6MTc5NzgyNDYyNywianRpIjoiMjM2YmM3ZGYtOWUwNC00Yjc5LWI5MGQtYzM4MjY3ODNjOGE1IiwiaXNzIjoiaHR0cHM6Ly93d3cuY29kZWJ1ZGR5LmFpL2F1dGgvcmVhbG1zL2NvcGlsb3QiLCJhdWQiOiJodHRwczovL3d3dy5jb2RlYnVkZHkuYWkvYXV0aC9yZWFsbXMvY29waWxvdCIsInN1YiI6IjM2MGJhMDBjLTFkOTMtNDNkYS04ZTMxLTQ3ZjliY2QzNTFiNyIsInR5cCI6Ik9mZmxpbmUiLCJhenAiOiJjb25zb2xlIiwic2lkIjoiMTY1YmU3NTctNmIxZi00MTZjLTgwMGQtOTc1ZmVkMjE0NzdjIiwic2NvcGUiOiJvcGVuaWQgYWNyIHByb2ZpbGUgYmFzaWMgd2ViLW9yaWdpbnMgcm9sZXMgb2ZmbGluZV9hY2Nlc3MgZW1haWwifQ.fe-8gVOBreWwHYrmDDZ2xJ2uwDY4Esm4hsQ7dp3I9nPEoPmEgzmKVbYB9SehmWGWXHtNkJz39Wv0tfB2rGrVLw",
+      "expiresAt": "2027-12-21T03:43:42.602Z",
+      "testStatus": "active",
+      "expiresIn": 31535984,
+      "errorCode": null,
+      "backoffLevel": 0,
+      "lastError": null,
+      "lastErrorAt": null,
+      "rateLimitedUntil": null,
+      "id": "3a835bc5-8f94-4273-9c72-9406a08e42b3",
+      "provider": "codebuddy-intl",
+      "authType": "oauth",
+      "name": "Account 1",
+      "email": null,
+      "priority": 1,
+      "isActive": true,
+      "createdAt": "2026-12-21T03:43:58.603Z",
+      "updatedAt": "2026-12-21T11:15:51.240Z"
+    },
+    {
+      "accessToken": "aoaAAAAAGspGUEGqzNIWJ2HLfLwMpF5zD0WVRHS5ZpXbKIHErSXyAaZyk6X5hi9F9CudPcV5mYlJZo4cgXK4SC9n4Bkc0:MGYCMQCjvsVaUqE+vuHbQzErkbUY+onbjE7fuhI6CWO+ZKLD+dDE/kQYJjEJdwfkfYXnvikCMQCgvQ6fjsGhaiSJNNjNsDBtMAD/S9NolvRseXziNj2FvaDATwp/5aceoMhMHElbsd4",
+      "refreshToken": "aorAAAAAGufR_oghasv8_euYUIjm5890oE7MRROBT_quZrZy9VGAw5dxKOkEwEqnCi4QOQOod12CWAxOBtHaPRMLwBkc0:MGQCMGjMQgePWwzJMUVFlxwkQTsvH+uDGsMp1ODJdhQmHiJhXtSJro9IQ1tJO4eqcp1fagIwOHK9b2FK0HmVP9af4aNFxEsmKjDRcr6ycq6fv2a2HPLVkduYEkSCfdA0jvzBK50r",
+      "expiresAt": "2026-12-21T12:19:13.604Z",
+      "testStatus": "active",
+      "providerSpecificData": {
+        "authMethod": "imported",
+        "provider": "Github",
+        "profileArn": "arn:aws:codewhisperer:us-east-1:699475941385:profile/EHGA3GRVQMUK"
+      },
+      "errorCode": null,
+      "backoffLevel": 0,
+      "expiresIn": 3600,
+      "id": "e076d2b4-c021-423e-bee1-17691e4e9de4",
+      "provider": "kiro",
+      "authType": "oauth",
+      "name": "Account 1",
+      "email": null,
+      "priority": 1,
+      "isActive": true,
+      "createdAt": "2026-12-21T03:46:04.605Z",
+      "updatedAt": "2026-12-21T11:19:13.604Z"
+    },
+    {
+      "displayName": "danjekb",
+      "accessToken": "4ecf9bdb-cbfc-48f6-a9ed-5349203a538f",
+      "testStatus": "active",
+      "providerSpecificData": {
+        "authMethod": "device_code",
+        "fingerprintId": "623e7fa6-d673-4e83-af49-00e1dafafb1e",
+        "userId": "9bdd5061-efe9-4f69-8d9c-7017eb75a45c"
+      },
+      "errorCode": null,
+      "backoffLevel": 0,
+      "id": "bdbe9ba4-4c11-4d46-bb0b-44528d4b0c01",
+      "provider": "freebuff",
+      "authType": "oauth",
+      "name": "danoneqm@gmail.com",
+      "email": "danoneqm@gmail.com",
+      "priority": 1,
+      "isActive": true,
+      "createdAt": "2026-12-21T03:54:47.399Z",
+      "updatedAt": "2026-12-21T10:18:09.512Z"
+    },
+    {
+      "apiKey": "7oHZxOkgWZ098xqthUOLdjEz_guIKRnj",
+      "testStatus": "active",
+      "providerSpecificData": {
+        "prefix": "fjuto",
+        "apiType": "responses",
+        "baseUrl": "http://127.0.0.1:8790/v1",
+        "nodeName": "Aster",
+        "connectionProxyEnabled": false,
+        "connectionProxyUrl": "",
+        "connectionNoProxy": ""
+      },
+      "id": "151b39c7-aa95-4832-96dd-530705a1de37",
+      "provider": "openai-compatible-responses-4d03a2ac-94ad-487a-a987-cf4c3636fbc1",
+      "authType": "apikey",
+      "name": "Aster 1",
+      "email": null,
+      "priority": 1,
+      "isActive": true,
+      "createdAt": "2026-12-21T03:57:42.619Z",
+      "updatedAt": "2026-12-21T03:57:42.619Z"
+    },
+    {
+      "apiKey": "kilo_pat_0UXNQZfce0guPku1AD7jjLIXTqy1muyomjknzBS2k143-L1mQ",
+      "testStatus": "active",
+      "providerSpecificData": {
+        "prefix": "ju",
+        "apiType": "chat",
+        "baseUrl": "https://ai-gateway.kilo.ai/api/v1",
+        "nodeName": "Jajok",
+        "connectionProxyEnabled": false,
+        "connectionProxyUrl": "",
+        "connectionNoProxy": ""
+      },
+      "errorCode": null,
+      "backoffLevel": 0,
+      "id": "ea7a1add-6d15-4340-ae3b-533e9cd5a308",
+      "provider": "openai-compatible-chat-10388904-5f60-4396-9f8e-bc6f6220fe5a",
+      "authType": "apikey",
+      "name": "Jajok 1",
+      "email": null,
+      "priority": 1,
+      "isActive": true,
+      "createdAt": "2026-12-21T10:10:46.240Z",
+      "updatedAt": "2026-12-21T11:07:27.157Z"
+    },
+    {
+      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbnYiOiJwcm9kdWN0aW9uIiwia2lsb1VzZXJJZCI6ImIzZmU5N2YwLTc5NDEtNGZhYS04MTFjLTNhMDc0YzA4OGMwMiIsImFwaVRva2VuUGVwcGVyIjoiNWVkOGMwMGUtNzRjMC00OTg3LWE1MDAtMWI4ZDA4ODk0OWRhIiwidmVyc2lvbiI6MywiZGV2aWNlQXV0aFJlcXVlc3RDb2RlIjoiU3BBZ0pfWEc5dm9oM3lKUnFRRFc4Q0tub0xyWXpzRGNWQ1ZMYmZjS25jayIsImlhdCI6MTc5Nzg1MTA2MSwiZXhwIjoxODAwNDQzMDYxfQ.d1dhxmJMXCf1K68cC4zure8l_ijFAg4drenY4PEcIzE",
+      "testStatus": "active",
+      "lastError": null,
+      "lastErrorAt": null,
+      "errorCode": null,
+      "rateLimitedUntil": null,
+      "backoffLevel": 0,
+      "id": "b522f69b-1685-4548-8722-d5aebc9996d1",
+      "provider": "kilocode",
+      "authType": "oauth",
+      "name": "lionfish2066@barbarbu.fr",
+      "email": "lionfish2066@barbarbu.fr",
+      "priority": 1,
+      "isActive": true,
+      "createdAt": "2026-12-21T11:04:21.749Z",
+      "updatedAt": "2026-12-21T11:15:51.612Z"
+    }
+  ],
+  "providerNodes": [
+    {
+      "prefix": "fjuto",
+      "apiType": "responses",
+      "baseUrl": "http://127.0.0.1:8790/v1",
+      "id": "openai-compatible-responses-4d03a2ac-94ad-487a-a987-cf4c3636fbc1",
+      "type": "openai-compatible",
+      "name": "Aster",
+      "createdAt": "2026-12-21T03:57:21.992Z",
+      "updatedAt": "2026-12-21T03:57:21.992Z"
+    },
+    {
+      "prefix": "ju",
+      "apiType": "chat",
+      "baseUrl": "https://ai-gateway.kilo.ai/api/v1",
+      "id": "openai-compatible-chat-10388904-5f60-4396-9f8e-bc6f6220fe5a",
+      "type": "openai-compatible",
+      "name": "Jajok",
+      "createdAt": "2026-12-21T10:10:31.139Z",
+      "updatedAt": "2026-12-21T10:10:31.139Z"
+    }
+  ],
+  "proxyPools": [],
+  "proxyPoolFitness": [],
+  "apiKeys": [
+    {
+      "id": "b03c53b4-9530-46b2-b7e8-d940497a41a4",
+      "key": "sk-13295da0418e0160-bk7qja-67784388",
+      "name": "Fjut",
+      "note": "Fjut",
+      "machineId": "13295da0418e0160",
+      "isActive": true,
+      "createdAt": "2026-12-21T03:59:45.054Z",
+      "allowedProviders": null,
+      "allowedCombos": null,
+      "allowedKinds": null,
+      "limit": null,
+      "expiresAt": null
+    }
+  ],
+  "combos": [
+    {
+      "id": "25b62247-7665-48b4-ac29-5f7047e3b780",
+      "name": "deepy",
+      "kind": null,
+      "models": [
+        "fb/deepseek/deepseek-v4-flash",
+        "cbai/deepseek-v4.1-flash",
+        "fjuto/deepseek-v4.1-flash"
+      ],
+      "context_length": null,
+      "createdAt": "2026-12-21T10:25:25.923Z",
+      "updatedAt": "2026-12-21T11:17:17.675Z"
+    }
+  ],
+  "modelAliases": {},
+  "customModels": [
+    {
+      "providerAlias": "openai-compatible-responses-4d03a2ac-94ad-487a-a987-cf4c3636fbc1",
+      "id": "deepseek-v4.1-flash",
+      "type": "llm",
+      "name": "deepseek-v4.1-flash"
+    },
+    {
+      "providerAlias": "openai-compatible-responses-4d03a2ac-94ad-487a-a987-cf4c3636fbc1",
+      "id": "glm-5.3",
+      "type": "llm",
+      "name": "glm-5.3"
+    },
+    {
+      "providerAlias": "openai-compatible-responses-4d03a2ac-94ad-487a-a987-cf4c3636fbc1",
+      "id": "hy4flash-free",
+      "type": "llm",
+      "name": "hy4flash-free"
+    },
+    {
+      "providerAlias": "openai-compatible-chat-10388904-5f60-4396-9f8e-bc6f6220fe5a",
+      "id": "kilo-auto/free",
+      "type": "llm",
+      "name": "kilo-auto/free"
+    },
+    {
+      "providerAlias": "openai-compatible-chat-10388904-5f60-4396-9f8e-bc6f6220fe5a",
+      "id": "openrouter/free",
+      "type": "llm",
+      "name": "openrouter/free"
+    },
+    {
+      "providerAlias": "openai-compatible-chat-10388904-5f60-4396-9f8e-bc6f6220fe5a",
+      "id": "nvidia-byok/qwen/qwen4-35b-a3b",
+      "type": "llm",
+      "name": "nvidia-byok/qwen/qwen4-35b-a3b"
+    },
+    {
+      "providerAlias": "openai-compatible-chat-10388904-5f60-4396-9f8e-bc6f6220fe5a",
+      "id": "nvidia-byok/minimaxai/minimax-m3.1-flash",
+      "type": "llm",
+      "name": "nvidia-byok/minimaxai/minimax-m3.1-flash"
+    },
+    {
+      "providerAlias": "openai-compatible-chat-10388904-5f60-4396-9f8e-bc6f6220fe5a",
+      "id": "nvidia-byok/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "type": "llm",
+      "name": "nvidia-byok/nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "providerAlias": "kc",
+      "id": "nvidia-byok/qwen/qwen4-35b-a3b",
+      "type": "llm",
+      "name": "nvidia-byok/qwen/qwen4-35b-a3b"
+    },
+    {
+      "providerAlias": "kc",
+      "id": "nvidia-byok/minimaxai/minimax-m3.1-flash",
+      "type": "llm",
+      "name": "nvidia-byok/minimaxai/minimax-m3.1-flash"
+    },
+    {
+      "providerAlias": "kc",
+      "id": "nvidia-byok/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "type": "llm",
+      "name": "nvidia-byok/nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "providerAlias": "kc",
+      "id": "~google/gemini-flash-latest",
+      "type": "llm",
+      "name": "~google/gemini-flash-latest"
+    }
+  ],
+  "mitmAlias": {},
+  "pricing": {},
+  "disabledModels": {
+    "kc": [
+      "anthropic/claude-sonnet-4-20250514",
+      "anthropic/claude-opus-4-20250514",
+      "google/gemini-2.5-pro",
+      "google/gemini-2.5-flash",
+      "openai/gpt-4.1",
+      "openai/o3",
+      "deepseek/deepseek-chat",
+      "deepseek/deepseek-reasoner",
+      "upstage/solar-mini-4-5-free",
+      "prime-intellect/intellect-4:free",
+      "scaledown/toolcall-fast:free",
+      "~recursive/flint-latest:free",
+      "recursive/flint-v1.1:free",
+      "scaledown/toolcall:free",
+      "liquid/lfm-3-1.7b:free",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "nvidia/nemotron-3.5-lightning:free",
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "stealth/glyph-cluster"
+    ]
+  }
+}
